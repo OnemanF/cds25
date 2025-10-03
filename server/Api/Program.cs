@@ -1,9 +1,11 @@
 using Api.Etc;
 using Api.Etc.NSwag;
+using Api.Security;
 using Api.Services;
 using DataAccess;
 using DataAccess.Entities;
 using DataAccess.Repositories;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
@@ -14,6 +16,8 @@ public class Program
 {
     public static async Task Main(string[] args)
     {
+        
+        
         var builder = WebApplication.CreateBuilder(args);
         ConfigureServices(builder);
 
@@ -32,6 +36,8 @@ public class Program
 
     public static void ConfigureServices(WebApplicationBuilder builder)
     {
+        builder.Services.AddScoped<IAuthService, AuthService>();
+        builder.Services.AddScoped<IPasswordHasher<User>, NSecArgon2idPasswordHasher>();
         // Entity Framework
         var connectionString = builder.Configuration.GetConnectionString("AppDb");
         builder.Services.AddDbContext<AppDbContext>(options =>
